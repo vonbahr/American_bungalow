@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """American Bungalow -> IFC4 (SPF) generator. Zero dependencies.
 Geometry extracted from github.com/vonbahr/American_bungalow app.js.
-Parametric roof pitch. Usage: python3 gen_ifc.py [pitch_deg] [out.ifc]"""
+Parametric roof pitch and fixed eave height (5.7/6.0/6.6).
+Usage: python3 gen_ifc.py [pitch_deg] [out.ifc] [eave_height_m]"""
 import sys, math, json
 
 PITCH = float(sys.argv[1]) if len(sys.argv) > 1 else 22.0
 OUT = sys.argv[2] if len(sys.argv) > 2 else "american_bungalow.ifc"
+EAVE = float(sys.argv[3]) if len(sys.argv) > 3 else 6.0  # fast takfotshojd: 5.7 / 6.0 / 6.6
 
 B64 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$"
 def guid(n):
@@ -140,8 +142,8 @@ def core_walls(parent, zbase, tag):
 
 p = math.radians(PITCH)
 tp = math.tan(p)
-zr = 6 + 4 * tp
-ze = 6 - 0.5 * tp
+zr = EAVE + 4 * tp
+ze = EAVE - 0.5 * tp
 L = 4.5 / math.cos(p)
 T = 0.3
 
@@ -152,10 +154,10 @@ ground_elems.append(slab_at("Platta pa mark", lp_g, [(-0.1, -0.1), (8.1, -0.1), 
 ground_elems.append(slab_at("Mellanbjalklag", lp_g, [(0, 0), (8, 0), (8, 8), (0, 8)], 0.2, 2.8, ".FLOOR."))
 
 # ---------- exterior walls ----------
-gable_pts = [(0, 0), (8, 0), (8, -6), (4, -zr), (0, -6)]
+gable_pts = [(0, 0), (8, 0), (8, -EAVE), (4, -zr), (0, -EAVE)]
 ground_elems.append(wall("Gavelval vag (baksida)", lp_g, pt(0, 0, 0), gable_pts, T, d3(0, 1, 0), d3(1, 0, 0)))
 ground_elems.append(wall("Gavelval vag (framsida)", lp_g, pt(0, 7.7, 0), gable_pts, T, d3(0, 1, 0), d3(1, 0, 0)))
-side_pts = [(0, 0), (8, 0), (8, 6), (0, 6)]
+side_pts = [(0, 0), (8, 0), (8, EAVE), (0, EAVE)]
 ground_elems.append(wall("Langside vag (x0)", lp_g, pt(0, 0, 0), side_pts, T, d3(1, 0, 0), d3(0, 1, 0)))
 ground_elems.append(wall("Langside vag (x8)", lp_g, pt(7.7, 0, 0), side_pts, T, d3(1, 0, 0), d3(0, 1, 0)))
 
@@ -220,7 +222,7 @@ for w in swin_u:
 for w in swin_l:
     ground_elems.append(window(f"Fonster x0 l {w[0]}", lp_g, pt(0, w[0], 0), d3(1, 0, 0), d3(0, 1, 0), *w, 0.12))
     ground_elems.append(window(f"Fonster x8 l {w[0]}", lp_g, pt(7.88, w[0], 0), d3(1, 0, 0), d3(0, 1, 0), *w, 0.12))
-if 4 * tp + 6 >= 8.3:
+if 4 * tp + EAVE >= 8.3:
     for nm, yy in [("Gavelfonster fram", 7.7), ("Gavelfonster bak", 0)]:
         upper_elems.append(window(nm, lp_u, pt(3, yy, 0), d3(0, 1, 0), d3(1, 0, 0), 3, 6.7, 5, 7.6, 0.12))
 
@@ -248,11 +250,11 @@ e.save(OUT)
 # ---------- quantities ----------
 gable_each = 0.5 * 8 * 4 * tp
 win_area = sum((w[2]-w[0])*(w[3]-w[1]) for w in fwin_u + fwin_l + bwin_u + bwin_l + swin_u + swin_l)
-n_win = len(fwin_u + fwin_l + bwin_u + bwin_l + swin_u + swin_l) + (2 if 4*tp+6 >= 8.3 else 0)
+n_win = len(fwin_u + fwin_l + bwin_u + bwin_l + swin_u + swin_l) + (2 if 4*tp + EAVE >= 8.3 else 0)
 q = {
-    "pitch_deg": PITCH, "ridge_height_m": round(zr, 3), "eave_height_m": round(ze, 3),
+    "pitch_deg": PITCH, "eave_height_set": EAVE, "ridge_height_m": round(zr, 3), "eave_height_m": round(ze, 3),
     "footprint_m2": 64, "boa_m2": 110, "bta_m2": 128,
-    "ext_wall_gross_m2": round(4 * 8 * 6 + 2 * gable_each, 2),
+    "ext_wall_gross_m2": round(4 * 8 * EAVE + 2 * gable_each, 2),
     "gable_triangle_area_each_m2": round(gable_each, 2),
     "roof_area_m2": round(2 * L * 9, 2),
     "window_count": n_win, "window_area_m2": round(win_area, 2),
@@ -263,4 +265,4 @@ q = {
     "intermediate_slab_m3": round(64 * 0.2, 2),
 }
 open(OUT.replace(".ifc", "_quantities.json"), "w").write(json.dumps(q, indent=2))
-print(f"OK: {OUT}, {e.n} entities")
+print(f"OK: {OUT}, {e.n} entities, eave {EAVE} m, ridge {round(zr,2)} m")
