@@ -1,0 +1,21 @@
+{
+  "pitch_deg": 22.0,
+  "ridge_height_m": 7.616,
+  "eave_height_m": 5.798,
+  "footprint_m2": 64,
+  "boa_m2": 110,
+  "bta_m2": 128,
+  "ext_wall_gross_m2": 204.93,
+  "gable_triangle_area_each_m2": 6.46,
+  "roof_area_m2": 87.36,
+  "window_count": 13,
+  "window_area_m2": 30.08,
+  "door_count": 1,
+  "door_area_m2": 3.3600000000000003,
+  "veranda_deck_m2": 18.0,
+  "veranda_roof_m2": 11.7,
+  "stair_steps": 17,
+  "storey_height_m": 3.0,
+  "ground_slab_m3": 16.81,
+  "intermediate_slab_m3": 12.8
+}

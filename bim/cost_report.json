@@ -1,0 +1,154 @@
+{
+  "_disclaimer": "Reference placeholder prices, NOT quotes. Ex-works line must be replaced with factory actuals.",
+  "boa_m2": 110,
+  "bta_m2": 128,
+  "quantities": {
+    "pitch_deg": 22.0,
+    "ridge_height_m": 7.616,
+    "eave_height_m": 5.798,
+    "footprint_m2": 64,
+    "boa_m2": 110,
+    "bta_m2": 128,
+    "ext_wall_gross_m2": 204.93,
+    "gable_triangle_area_each_m2": 6.46,
+    "roof_area_m2": 87.36,
+    "window_count": 13,
+    "window_area_m2": 30.08,
+    "door_count": 1,
+    "door_area_m2": 3.3600000000000003,
+    "veranda_deck_m2": 18.0,
+    "veranda_roof_m2": 11.7,
+    "stair_steps": 17,
+    "storey_height_m": 3.0,
+    "ground_slab_m3": 16.81,
+    "intermediate_slab_m3": 12.8
+  },
+  "scenarios": {
+    "LOW": {
+      "items": [
+        {
+          "post": "Bygglov, ritningar, konstruktion, KA",
+          "kr": 60000,
+          "not": "engang, anvandbar ritning"
+        },
+        {
+          "post": "Grundlaggning (platta pa mark)",
+          "kr": 147200,
+          "not": "64 m2 fotavtryck"
+        },
+        {
+          "post": "Modulhus ex works",
+          "kr": 1152000,
+          "not": "128 m2 BTA, PL pris saknas"
+        },
+        {
+          "post": "Frakt (RoRo + lastbil)",
+          "kr": 100000,
+          "not": "Gdynia -> hamn -> tomt"
+        },
+        {
+          "post": "Montering pa plats",
+          "kr": 166400,
+          "not": "128 m2 BTA"
+        },
+        {
+          "post": "Veranda (deck + tak + kolonner)",
+          "kr": 150000,
+          "not": "18 m2 deck"
+        },
+        {
+          "post": "VA, el, anslutningar",
+          "kr": 100000,
+          "not": "standardanslutning"
+        }
+      ],
+      "total_kr": 1875600,
+      "per_m2_boa": 17051,
+      "per_m2_bta": 14653
+    },
+    "MID": {
+      "items": [
+        {
+          "post": "Bygglov, ritningar, konstruktion, KA",
+          "kr": 90000,
+          "not": "engang, anvandbar ritning"
+        },
+        {
+          "post": "Grundlaggning (platta pa mark)",
+          "kr": 166400,
+          "not": "64 m2 fotavtryck"
+        },
+        {
+          "post": "Modulhus ex works",
+          "kr": 1536000,
+          "not": "128 m2 BTA, PL pris saknas"
+        },
+        {
+          "post": "Frakt (RoRo + lastbil)",
+          "kr": 130000,
+          "not": "Gdynia -> hamn -> tomt"
+        },
+        {
+          "post": "Montering pa plats",
+          "kr": 204800,
+          "not": "128 m2 BTA"
+        },
+        {
+          "post": "Veranda (deck + tak + kolonner)",
+          "kr": 180000,
+          "not": "18 m2 deck"
+        },
+        {
+          "post": "VA, el, anslutningar",
+          "kr": 120000,
+          "not": "standardanslutning"
+        }
+      ],
+      "total_kr": 2427200,
+      "per_m2_boa": 22065,
+      "per_m2_bta": 18962
+    },
+    "HIGH": {
+      "items": [
+        {
+          "post": "Bygglov, ritningar, konstruktion, KA",
+          "kr": 120000,
+          "not": "engang, anvandbar ritning"
+        },
+        {
+          "post": "Grundlaggning (platta pa mark)",
+          "kr": 185600,
+          "not": "64 m2 fotavtryck"
+        },
+        {
+          "post": "Modulhus ex works",
+          "kr": 1920000,
+          "not": "128 m2 BTA, PL pris saknas"
+        },
+        {
+          "post": "Frakt (RoRo + lastbil)",
+          "kr": 180000,
+          "not": "Gdynia -> hamn -> tomt"
+        },
+        {
+          "post": "Montering pa plats",
+          "kr": 243200,
+          "not": "128 m2 BTA"
+        },
+        {
+          "post": "Veranda (deck + tak + kolonner)",
+          "kr": 220000,
+          "not": "18 m2 deck"
+        },
+        {
+          "post": "VA, el, anslutningar",
+          "kr": 150000,
+          "not": "standardanslutning"
+        }
+      ],
+      "total_kr": 3018800,
+      "per_m2_boa": 27444,
+      "per_m2_bta": 23584
+    }
+  }
+}
