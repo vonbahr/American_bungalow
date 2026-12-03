@@ -1,0 +1,28 @@
+name: Build BIM artifacts
+on:
+  push:
+    paths: ['bim/**', '.github/workflows/bim.yml']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate IFC models
+        run: |
+          python bim/gen_ifc.py 22 bim/american_bungalow_22.ifc
+          python bim/gen_ifc.py 40 bim/american_bungalow_40.ifc
+      - name: Cost model
+        working-directory: bim
+        run: python cost_model.py american_bungalow_22_quantities.json
+      - name: Commit artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add bim/*.ifc bim/*_quantities.json bim/cost_report.json
+          git diff --cached --quiet || (git commit -m "BIM artifacts (auto-generated)" && git push)
