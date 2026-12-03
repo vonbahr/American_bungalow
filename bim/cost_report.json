@@ -4,6 +4,7 @@
   "bta_m2": 128,
   "quantities": {
     "pitch_deg": 22.0,
+    "eave_height_set": 6.0,
     "ridge_height_m": 7.616,
     "eave_height_m": 5.798,
     "footprint_m2": 64,
