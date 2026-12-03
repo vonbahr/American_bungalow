@@ -15,8 +15,8 @@ jobs:
           python-version: '3.12'
       - name: Generate IFC models
         run: |
-          python bim/gen_ifc.py 22 bim/american_bungalow_22.ifc
-          python bim/gen_ifc.py 40 bim/american_bungalow_40.ifc
+          python bim/gen_ifc.py 22 bim/american_bungalow_22.ifc 6.0
+          python bim/gen_ifc.py 40 bim/american_bungalow_40.ifc 6.6
       - name: Cost model
         working-directory: bim
         run: python cost_model.py american_bungalow_22_quantities.json

@@ -1,4 +1,4 @@
-const CACHE = 'amerikanska-hus-v1';
+const CACHE = 'amerikanska-hus-v2';
 const ASSETS = [
   './',
   'index.html',

@@ -1,5 +1,5 @@
 var state={v:'tak',c:'vit',s:'fam',f:'g'};
-var st={a:30,p:22};
+var st={a:30,p:22,e:6};
 var COL={vit:{w:'#F2F1EC',l:'rgba(0,0,0,0.12)',d:'#2C4A6E'},gra:{w:'#9EA3AA',l:'rgba(0,0,0,0.14)',d:'#2C4A6E'},bla:{w:'#2F4B6E',l:'rgba(255,255,255,0.14)',d:'#B23A2E'}};
 var NAMES={vit:'Vit',gra:'Grå',bla:'Djupblå',fam:'Barnfamilj',pen:'Pendlare',sen:'Senior',g:'Entréplan',u:'Övre plan'};
 var PLAN={
@@ -50,12 +50,12 @@ function sh(h,k){var r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b
 function proj(p,th){var x=p[0]-4,y=p[1]-4,z=p[2],c=Math.cos(th),s=Math.sin(th);var xr=x*c-y*s,yr=x*s+y*c;return [CX+SC*xr,CY-SC*(z*Math.cos(E)-yr*Math.sin(E)),yr];}
 function rect(P,u0,v0,u1,v1){return [P(u0,v0),P(u1,v0),P(u1,v1),P(u0,v1)];}
 function win3(P,u0,v0,u1,v1){var o=[],i=0.1;o.push({pts:rect(P,u0,v0,u1,v1),fill:T});o.push({pts:rect(P,u0+i,v0+i,u1-i,v1-i),fill:GL});var um=(u0+u1)/2,vm=(v0+v1)/2;o.push({line:[P(um,v0+i),P(um,v1-i)],color:T,w:1.5});o.push({line:[P(u0+i,vm),P(u1-i,vm)],color:T,w:1.5});return o;}
-function siding(P){var o=[];for(var z=0.35;z<6;z+=0.35){o.push({line:[P(0,z),P(8,z)],color:W,k:0.86,w:0.6});}return o;}
+function siding(P){var o=[];for(var z=0.35;z<st.e;z+=0.35){o.push({line:[P(0,z),P(8,z)],color:W,k:0.86,w:0.6});}return o;}
 function build(){
-var p=st.p*Math.PI/180,tp=Math.tan(p),zr=6+4*tp,ze=6-0.5*tp,F=[];
+var p=st.p*Math.PI/180,H=st.e,tp=Math.tan(p),zr=H+4*tp,ze=H-0.5*tp,F=[];
 var PF=function(u,v){return [u,8,v];},PB=function(u,v){return [u,0,v];},PL=function(u,v){return [0,u,v];},PR=function(u,v){return [8,u,v];};
 F.push({pts:[[-2,-2,0],[10,-2,0],[10,12,0],[-2,12,0]],ground:1});
-var gab=function(y){return [[0,y,0],[8,y,0],[8,y,6],[4,y,zr],[0,y,6]];};
+var gab=function(y){return [[0,y,0],[8,y,0],[8,y,H],[4,y,zr],[0,y,H]];};
 var fi=[{pts:gab(8),fill:W}].concat(siding(PF));
 if(zr>=8.3){fi=fi.concat(win3(PF,3,6.7,5,7.6));}
 [[1,3.7,2.4,5.5],[3.3,3.7,4.7,5.5],[5.6,3.7,7,5.5],[1,1,2.5,2.5],[5.5,1,7,2.5]].forEach(function(w){fi=fi.concat(win3(PF,w[0],w[1],w[2],w[3]));});
@@ -66,7 +66,7 @@ var bi=[{pts:gab(0),fill:W}].concat(siding(PB));
 if(zr>=8.3){bi=bi.concat(win3(PB,3,6.7,5,7.6));}
 [[1.5,3.7,3,5.5],[5,3.7,6.5,5.5],[1.5,1,3,2.5],[5,1,6.5,2.5]].forEach(function(w){bi=bi.concat(win3(PB,w[0],w[1],w[2],w[3]));});
 F.push({pts:bi[0].pts,n:[0,-1,0],items:bi});
-[[PL,[-1,0,0]],[PR,[1,0,0]]].forEach(function(s){var P=s[0],it=[{pts:rect(P,0,0,8,6),fill:W}].concat(siding(P));
+[[PL,[-1,0,0]],[PR,[1,0,0]]].forEach(function(s){var P=s[0],it=[{pts:rect(P,0,0,8,st.e),fill:W}].concat(siding(P));
 [[1.5,3.7,2.9,5.2],[5.1,3.7,6.5,5.2],[1.5,1,2.9,2.4],[5.1,1,6.5,2.4]].forEach(function(w){it=it.concat(win3(P,w[0],w[1],w[2],w[3]));});
 F.push({pts:it[0].pts,n:s[1],items:it});});
 var lp=[[-0.5,-0.5,ze],[-0.5,8.5,ze],[4,8.5,zr],[4,-0.5,zr]],rp=[[8.5,-0.5,ze],[8.5,8.5,ze],[4,8.5,zr],[4,-0.5,zr]];
@@ -95,13 +95,13 @@ list.forEach(function(o){var f=o.f;
 if(f.ground){out+='<polygon points="'+o.pj.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ')+'" fill="#B9C8A5" opacity="0.7"/>';return;}
 if(f.col){out+='<line x1="'+o.pj[0][0].toFixed(1)+'" y1="'+o.pj[0][1].toFixed(1)+'" x2="'+o.pj[1][0].toFixed(1)+'" y2="'+o.pj[1][1].toFixed(1)+'" stroke="#C4C1B6" stroke-width="6"/><line x1="'+o.pj[0][0].toFixed(1)+'" y1="'+o.pj[0][1].toFixed(1)+'" x2="'+o.pj[1][0].toFixed(1)+'" y2="'+o.pj[1][1].toFixed(1)+'" stroke="#FBFAF6" stroke-width="4.5"/>';return;}
 f.items.forEach(function(it){
-if(it.line){var a=proj(it.line[0],th),b=proj(it.line[1],th);out+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+sh(it.color,o.k*(it.k||1))+'" stroke-width="'+it.w+'"/>';}
+if(it.line){var a=proj(it.line[0],th),b=proj(it.line[1],th);out+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+sh(it.color,o.k*(it.k||1))+'" stroke-width="'+it.w+'/>';}
 else{var pp=it.pts.map(function(q){var r=proj(q,th);return r[0].toFixed(1)+','+r[1].toFixed(1);}).join(' ');out+='<polygon points="'+pp+'" fill="'+sh(it.fill,o.k)+'" stroke="rgba(0,0,0,0.18)" stroke-width="0.5" stroke-linejoin="round"/>';}});});
 document.getElementById('scene').innerHTML=out;
 document.getElementById('angout').textContent=Math.round(st.a)+'°';
 var p=st.p*Math.PI/180,tp=Math.tan(p),ra=2*(4.5/Math.cos(p))*9,ga=16*tp,r0=2*(4.5/Math.cos(40*Math.PI/180))*9,g0=16*Math.tan(40*Math.PI/180);
 function card(l,v,s){return '<div style="background:var(--surface-1);border-radius:8px;padding:10px"><div style="font-size:12px;color:var(--text-secondary)">'+l+'</div><div style="font-size:18px;font-weight:500">'+v+'</div><div style="font-size:12px;color:var(--text-secondary)">'+s+'</div></div>';}
-document.getElementById('m').innerHTML=card('Nock över takfot',(4*tp).toFixed(1).replace('.',',')+' m','vid 40°: '+(4*Math.tan(40*Math.PI/180)).toFixed(1).replace('.',',')+' m')+card('Takyta',Math.round(ra)+' m²','vid 40°: '+Math.round(r0)+' m² ('+(ra<r0?'−':'+')+Math.round(Math.abs(1-ra/r0)*100)+' %)')+card('Gavelyta, båda',Math.round(2*ga)+' m²','vid 40°: '+Math.round(2*g0)+' m²')+card('Gavelfönster',(4*tp+6>=8.3)?'Ryms':'Ryms inte','kräver ca 30° eller mer');}
+document.getElementById('m').innerHTML=card('Takfotshöjd',(''+st.e).replace('.',',')+' m','fast: 5,7 / 6,0 / 6,6 m')+card('Nockhöjd (total)',(st.e+4*tp).toFixed(1).replace('.',',')+' m','takfot + 4·tan(lutning)')+card('Takyta',Math.round(ra)+' m²','vid 40°: '+Math.round(r0)+' m² ('+(ra<r0?'−':'+')+Math.round(Math.abs(1-ra/r0)*100)+' %)')+card('Gavelyta, båda',Math.round(2*ga)+' m²','vid 40°: '+Math.round(2*g0)+' m²')+card('Gavelfönster',(4*tp+st.e>=8.3)?'Ryms':'Ryms inte','kräver nockhöjd ≥ 8,3 m');}
 
 function btn(label,key,val){var b=document.createElement('button');b.textContent=label;b.dataset.k=key;b.dataset.val=val;b.onclick=function(){state[key]=val;render();};return b;}
 function render(){var o=document.getElementById('opts');o.innerHTML='';var sc=document.getElementById('scene');
@@ -115,4 +115,11 @@ document.querySelectorAll('#views button').forEach(function(b){var on=state.v==b
 document.querySelectorAll('#views button').forEach(function(b){b.onclick=function(){state.v=b.dataset.v;state.f='g';render();};});
 document.getElementById('pt').oninput=function(){st.p=+this.value;document.getElementById('ptout').textContent=st.p+'°';FACES=build();draw3();};
 document.getElementById('ang').oninput=function(){st.a=+this.value;draw3();};
+(function(){var s3=document.getElementById('s3');var row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px;margin:0 0 10px';
+var lab=document.createElement('span');lab.style.cssText='font-size:14px;min-width:70px';lab.textContent='Takfotshöjd';
+var box=document.createElement('div');box.id='eave';box.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+function mark(){[].forEach.call(box.children,function(x){var on=st.e===+x.dataset.e;x.style.borderColor=on?'var(--border-accent)':'';x.style.background=on?'var(--bg-accent)':'';});}
+[5.7,6,6.6].forEach(function(h){var b=document.createElement('button');b.dataset.e=h;b.textContent=(''+h).replace('.',',')+' m';
+b.onclick=function(){st.e=h;FACES=build();draw3();mark();};box.appendChild(b);});
+row.appendChild(lab);row.appendChild(box);s3.insertBefore(row,s3.children[1]);mark();})();
 render();

@@ -7,24 +7,30 @@
   "storeys": {
     "count": 2,
     "height_m": 3,
-    "wall_total_height_m": 6
+    "wall_total_height_m": "eave height (takfot)"
   },
   "roof": {
     "type": "gable, ridge along y-axis at x=4",
+    "eave_height_set_m": [
+      5.7,
+      6,
+      6.6
+    ],
+    "eave_height_default_m": 6,
     "pitch_deg_default": 22,
     "pitch_deg_range": [
-      22,
+      14,
       45
     ],
-    "ridge_z": "6 + 4*tan(p)",
-    "eave_z": "6 - 0.5*tan(p)",
+    "ridge_z": "eave + 4*tan(p)",
+    "eave_z": "eave - 0.5*tan(p)",
     "overhang": {
       "eave_m": 0.5,
       "gable_m": 0.5
     },
     "roof_run_length_y_m": 9,
     "roof_plane_width_m": "4.5/cos(p)",
-    "gable_window_feasible": "4*tan(p)+6 >= 8.3 (pitch >= ~30 deg)",
+    "gable_window_feasible": "eave + 4*tan(p) >= 8.3",
     "roof_area_m2": "2*(4.5/cos(p))*9",
     "gable_area_both_m2": "16*tan(p)"
   },
@@ -229,7 +235,6 @@
   },
   "missing_layers": [
     "interior design",
-    "fixed eave height set",
     "specific materials/assemblies (BBR U-values)",
     "plot details (detaljplan siting)"
   ]
