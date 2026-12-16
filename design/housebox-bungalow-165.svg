@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 1240" font-family="system-ui, sans-serif">
+  <rect width="860" height="1240" fill="#0f172a"/>
+  <text x="30" y="42" fill="#f8fafc" font-size="22" font-weight="bold">Housebox Bungalow 165 – Planritningar &amp; fasad</text>
+  <text x="30" y="64" fill="#94a3b8" font-size="12">Skala ca 1:100 (40 px/m) · Stomme 8,4 × 9,6 m · Boyta ca 165 kvm · Sadeltak 42°</text>
+
+  <!-- ================= ENTRÉPLAN ================= -->
+  <text x="60" y="110" fill="#e2e8f0" font-size="15" font-weight="bold">ENTRÉPLAN (81 kvm)</text>
+  <g transform="translate(60,120)">
+    <!-- veranda -->
+    <rect x="0" y="384" width="336" height="76" fill="#1e293b" stroke="#475569"/>
+    <circle cx="12" cy="396" r="5" fill="#94a3b8"/><circle cx="168" cy="396" r="5" fill="#94a3b8"/><circle cx="324" cy="396" r="5" fill="#94a3b8"/>
+    <text x="168" y="448" fill="#94a3b8" font-size="11" text-anchor="middle">Veranda 1,9 m – kolonner</text>
+    <!-- outer wall -->
+    <rect x="0" y="0" width="336" height="384" fill="#e8eef5"/>
+    <rect x="0" y="0" width="336" height="384" fill="none" stroke="#0f172a" stroke-width="12"/>
+    <!-- interior walls -->
+    <line x1="148" y1="12" x2="148" y2="372" stroke="#0f172a" stroke-width="6"/>
+    <line x1="12" y1="284" x2="324" y2="284" stroke="#0f172a" stroke-width="6"/>
+    <line x1="12" y1="196" x2="148" y2="196" stroke="#0f172a" stroke-width="6"/>
+    <line x1="12" y1="112" x2="148" y2="112" stroke="#0f172a" stroke-width="6"/>
+    <line x1="148" y1="232" x2="324" y2="232" stroke="#0f172a" stroke-width="6"/>
+    <line x1="148" y1="96" x2="324" y2="96" stroke="#0f172a" stroke-width="6"/>
+    <line x1="236" y1="96" x2="236" y2="12" stroke="#0f172a" stroke-width="6"/>
+    <!-- door gaps -->
+    <rect x="60" y="368" width="44" height="16" fill="#e8eef5"/>
+    <rect x="150" y="270" width="30" height="14" fill="#e8eef5"/>
+    <rect x="150" y="220" width="14" height="26" fill="#e8eef5"/>
+    <rect x="150" y="90" width="26" height="12" fill="#e8eef5"/>
+    <rect x="14" y="108" width="20" height="8" fill="#e8eef5"/>
+    <!-- windows (blue bars) -->
+    <rect x="180" y="376" width="120" height="8" fill="#7ea8cc"/>
+    <rect x="180" y="0" width="100" height="8" fill="#7ea8cc"/>
+    <rect x="0" y="140" width="8" height="40" fill="#7ea8cc"/>
+    <rect x="0" y="240" width="8" height="34" fill="#7ea8cc"/>
+    <!-- stairs -->
+    <g stroke="#0f172a" stroke-width="2">
+      <line x1="16" y1="206" x2="144" y2="206"/><line x1="16" y1="218" x2="144" y2="218"/>
+      <line x1="16" y1="230" x2="144" y2="230"/><line x1="16" y1="242" x2="144" y2="242"/>
+      <line x1="16" y1="254" x2="144" y2="254"/><line x1="16" y1="266" x2="144" y2="266"/>
+      <line x1="16" y1="278" x2="144" y2="278"/>
+    </g>
+    <text x="80" y="200" fill="#0f172a" font-size="10" text-anchor="middle">↑</text>
+    <!-- room labels -->
+    <text x="80" y="330" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Entré/hall</text>
+    <text x="80" y="344" fill="#475569" font-size="9" text-anchor="middle">sidoljus-dörr</text>
+    <text x="80" y="248" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Trappa</text>
+    <text x="60" y="158" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">WC/dusch</text>
+    <text x="80" y="70" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Pannrum/förråd</text>
+    <text x="236" y="300" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Vardagsrum</text>
+    <text x="236" y="314" fill="#475569" font-size="9" text-anchor="middle">mot gata, 3 m takhöjd</text>
+    <text x="236" y="160" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Kök &amp; mat</text>
+    <text x="236" y="174" fill="#475569" font-size="9" text-anchor="middle">mot uteplats</text>
+    <text x="286" y="60" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">Tvätt</text>
+    <text x="190" y="60" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">Förråd</text>
+  </g>
+  <text x="228" y="600" fill="#94a3b8" font-size="10" text-anchor="middle">8,4 m</text>
+
+  <!-- ================= ÖVERVÅNING ================= -->
+  <text x="460" y="110" fill="#e2e8f0" font-size="15" font-weight="bold">ÖVERVÅNING (72 kvm) + vind</text>
+  <g transform="translate(460,120)">
+    <rect x="0" y="0" width="336" height="384" fill="#e8eef5"/>
+    <rect x="0" y="0" width="336" height="384" fill="none" stroke="#0f172a" stroke-width="12"/>
+    <line x1="148" y1="12" x2="148" y2="372" stroke="#0f172a" stroke-width="6"/>
+    <line x1="236" y1="180" x2="236" y2="372" stroke="#0f172a" stroke-width="6"/>
+    <line x1="12" y1="180" x2="324" y2="180" stroke="#0f172a" stroke-width="6"/>
+    <line x1="12" y1="232" x2="148" y2="232" stroke="#0f172a" stroke-width="6"/>
+    <line x1="12" y1="136" x2="148" y2="136" stroke="#0f172a" stroke-width="6"/>
+    <!-- door gaps -->
+    <rect x="150" y="270" width="30" height="14" fill="#e8eef5"/>
+    <rect x="150" y="220" width="14" height="26" fill="#e8eef5"/>
+    <rect x="150" y="170" width="26" height="12" fill="#e8eef5"/>
+    <rect x="234" y="250" width="10" height="26" fill="#e8eef5"/>
+    <rect x="14" y="224" width="26" height="14" fill="#e8eef5"/>
+    <!-- windows -->
+    <rect x="180" y="376" width="120" height="8" fill="#7ea8cc"/>
+    <rect x="180" y="0" width="120" height="8" fill="#7ea8cc"/>
+    <rect x="0" y="280" width="8" height="40" fill="#7ea8cc"/>
+    <rect x="0" y="30" width="8" height="40" fill="#7ea8cc"/>
+    <rect x="328" y="280" width="8" height="40" fill="#7ea8cc"/>
+    <rect x="328" y="30" width="8" height="40" fill="#7ea8cc"/>
+    <!-- stairs -->
+    <g stroke="#0f172a" stroke-width="2">
+      <line x1="16" y1="242" x2="144" y2="242"/><line x1="16" y1="254" x2="144" y2="254"/>
+      <line x1="16" y1="266" x2="144" y2="266"/><line x1="16" y1="278" x2="144" y2="278"/>
+      <line x1="16" y1="290" x2="144" y2="290"/><line x1="16" y1="302" x2="144" y2="302"/>
+      <line x1="16" y1="314" x2="144" y2="314"/>
+    </g>
+    <!-- labels -->
+    <text x="80" y="340" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Trappa/hall</text>
+    <text x="80" y="190" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Badrum</text>
+    <text x="80" y="80" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Garderob/hemmakontor</text>
+    <text x="236" y="100" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Sovrum 1 (master)</text>
+    <text x="190" y="280" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Sovrum 2</text>
+    <text x="280" y="280" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Sovrum 3</text>
+  </g>
+  <text x="628" y="600" fill="#94a3b8" font-size="10" text-anchor="middle">8,4 m</text>
+
+  <!-- ================= FASAD ================= -->
+  <text x="60" y="650" fill="#e2e8f0" font-size="15" font-weight="bold">FASAD MOT GATA – blå bungalow, sadeltak 42°</text>
+  <g transform="translate(160,660)">
+    <!-- ground -->
+    <rect x="-60" y="452" width="620" height="18" fill="#334155"/>
+    <text x="250" y="490" fill="#94a3b8" font-size="10" text-anchor="middle">marknivå</text>
+    <!-- main walls -->
+    <rect x="0" y="224" width="336" height="228" fill="#93b7d4"/>
+    <!-- siding lines -->
+    <g stroke="#7ea2c4" stroke-width="1">
+      <line x1="0" y1="240" x2="336" y2="240"/><line x1="0" y1="256" x2="336" y2="256"/>
+      <line x1="0" y1="272" x2="336" y2="272"/><line x1="0" y1="288" x2="336" y2="288"/>
+      <line x1="0" y1="304" x2="336" y2="304"/><line x1="0" y1="320" x2="336" y2="320"/>
+      <line x1="0" y1="336" x2="336" y2="336"/><line x1="0" y1="352" x2="336" y2="352"/>
+      <line x1="0" y1="368" x2="336" y2="368"/><line x1="0" y1="384" x2="336" y2="384"/>
+      <line x1="0" y1="400" x2="336" y2="400"/><line x1="0" y1="416" x2="336" y2="416"/>
+    </g>
+    <!-- roof (front gable) -->
+    <polygon points="-28,224 168,73 364,224" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+    <!-- gable window band -->
+    <rect x="128" y="140" width="80" height="34" fill="#0f172a" stroke="#f8fafc" stroke-width="3"/>
+    <line x1="168" y1="140" x2="168" y2="174" stroke="#f8fafc" stroke-width="2"/>
+    <!-- fascia / takfot -->
+    <rect x="-28" y="212" width="392" height="14" fill="#f8fafc"/>
+    <!-- corner trim -->
+    <rect x="0" y="224" width="10" height="228" fill="#f8fafc"/>
+    <rect x="326" y="224" width="10" height="228" fill="#f8fafc"/>
+    <!-- porch -->
+    <rect x="-28" y="356" width="392" height="10" fill="#f8fafc"/>
+    <rect x="6" y="366" width="10" height="86" fill="#f8fafc"/>
+    <rect x="161" y="366" width="10" height="86" fill="#f8fafc"/>
+    <rect x="320" y="366" width="10" height="86" fill="#f8fafc"/>
+    <!-- door + sidelight -->
+    <rect x="76" y="356" width="52" height="96" fill="#0f172a" stroke="#f8fafc" stroke-width="3"/>
+    <rect x="134" y="380" width="12" height="72" fill="#7ea8cc" stroke="#f8fafc" stroke-width="2"/>
+    <!-- ground floor windows -->
+    <rect x="188" y="384" width="70" height="64" fill="#7ea8cc" stroke="#f8fafc" stroke-width="3"/>
+    <line x1="223" y1="384" x2="223" y2="448" stroke="#f8fafc" stroke-width="2"/>
+    <line x1="188" y1="416" x2="258" y2="416" stroke="#f8fafc" stroke-width="2"/>
+    <!-- upper windows -->
+    <rect x="70" y="256" width="56" height="52" fill="#7ea8cc" stroke="#f8fafc" stroke-width="3"/>
+    <line x1="98" y1="256" x2="98" y2="308" stroke="#f8fafc" stroke-width="2"/>
+    <rect x="140" y="256" width="56" height="52" fill="#7ea8cc" stroke="#f8fafc" stroke-width="3"/>
+    <line x1="168" y1="256" x2="168" y2="308" stroke="#f8fafc" stroke-width="2"/>
+    <rect x="210" y="256" width="56" height="52" fill="#7ea8cc" stroke="#f8fafc" stroke-width="3"/>
+    <line x1="238" y1="256" x2="238" y2="308" stroke="#f8fafc" stroke-width="2"/>
+    <!-- dimensions -->
+    <line x1="0" y1="512" x2="336" y2="512" stroke="#94a3b8" stroke-width="1"/>
+    <text x="168" y="530" fill="#e2e8f0" font-size="11" text-anchor="middle">8,4 m</text>
+    <line x1="352" y1="224" x2="352" y2="452" stroke="#94a3b8" stroke-width="1"/>
+    <text x="366" y="342" fill="#e2e8f0" font-size="11">5,7 m</text>
+    <text x="240" y="150" fill="#e2e8f0" font-size="11">42°</text>
+    <text x="-40" y="342" fill="#e2e8f0" font-size="11">3,0 m</text>
+  </g>
+
+  <!-- ================= NOTERINGAR ================= -->
+  <g transform="translate(60,1190)">
+    <text fill="#94a3b8" font-size="11">
+      <tspan x="0" dy="0">Standardiserad Housebox-stomme: en rektangel, ett sadeltak, inga dalningar, inga skorstenar, inga takfönster.</tspan>
+      <tspan x="0" dy="16">Fönsterband i gaveltoppar ger vindsljus utan specialdetaljer. Veranda i full bredd = den amerikanska kärndetaljen.</tspan>
+    </text>
+  </g>
+</svg>
