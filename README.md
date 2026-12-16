@@ -1,26 +1,17 @@
-# Amerikanska hus i Sverige
+# Houseboxx – amerikansk villa, fabriksbyggd
 
-Progressiv webbapp (PWA) med en amerikansk bungalow i 3D (justerbar taklutning), fasad i tre färger, planlösningar för tre målgrupper och försäljningspris. Fungerar offline efter första besöket. Inga beroenden och inget byggsteg.
+Webbplats (GitHub Pages) som presenterar **Housebox Bungalow 340**: en amerikansk villa på
+ca 340 kvm ritad för fabrikstillverkning och import.
 
-## Lägg upp på GitHub Pages
+## Innehåll
 
-1. Skapa ett nytt repo på GitHub, till exempel `amerikanska-hus`.
-2. Ladda upp alla filer i den här mappen (inklusive `icons/` och `.nojekyll`) till rotkatalogen.
-3. Gå till Settings, Pages. Välj Source "Deploy from a branch", branch `main` och mapp `/ (root)`. Spara.
-4. Efter någon minut finns appen på `https://DITT-ANVÄNDARNAMN.github.io/amerikanska-hus/`.
+- `index.html` – presentationssida med ritningar, specifikation, planlösning och kalkyl
+- `design/housebox-bungalow-340.svg` – planritningar (entrée + övervåning) och fasad
+- `design/housebox-bungalow-340.md` – spec och kalkyl
+- `design/housebox-bungalow-165.svg/.md` – kompakt 165-kvm-alternativ
+- `CNAME` – www.houseboxx.com
 
-## Installera på mobilen
+## Kalkyl (dec 2026)
 
-- **iPhone (Safari):** öppna adressen, tryck på Dela, välj "Lägg till på hemskärmen".
-- **Android (Chrome):** öppna adressen, tryck på menyn och välj "Installera app" eller "Lägg till på startskärmen".
-
-## Uppdatera
-
-Ändra filerna, höj versionen i `sw.js` (`CACHE = 'amerikanska-hus-v2'`) och ladda upp igen. Utan det visar telefonen den gamla versionen från cachen.
-
-## Filer
-
-- `index.html`, `app.js`: appen
-- `manifest.webmanifest`: namn, färger och ikoner
-- `sw.js`: service worker för offline
-- `icons/`: appikoner (192, 512, maskable, Apple)
+Huset landat från polsk fabrik, inklusive frakt, montering, grund, VA och bygglov:
+ca 5,5–6,5 MSEK exklusive tomt. Originalet med komplext tak: 12–17 MSEK.
